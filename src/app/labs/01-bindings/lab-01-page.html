@@ -9,16 +9,13 @@
     </div>
 
     <div class="quantity-control" aria-label="Cantidad de unidades">
-      <button
-        class="button button--secondary"
-        type="button"
-        aria-label="Reducir cantidad"
-        [disabled]="!canDecrease()"
-        (click)="decrease()"
-      >
+      <button class="button button--secondary" type="button" aria-label="Reducir cantidad" [disabled]="!canDecrease()"
+        (click)="decrease()">
         −
       </button>
-      <output data-testid="quantity" aria-live="polite">{{ quantity() }}</output>
+      <output data-testid="quantity" aria-live="polite" [attr.aria-label]="
+          'Cantidad: ' + quantity() + (quantity() === 1 ? ' unidad' : ' unidades')
+        ">{{ quantity() }}</output>
       <button class="button" type="button" aria-label="Aumentar cantidad" (click)="increase()">
         +
       </button>
