@@ -23,13 +23,19 @@ export default class Lab02Page {
     { id: 'mouse', name: 'Ratón ergonómico', unitPrice: 39.95, quantity: 2 },
   ]);
 
-  readonly subtotal = computed(() => 0);
-  readonly tax = computed(() => 0);
-  readonly total = computed(() => 0);
+  readonly subtotal = computed(() =>
+    this.lines().reduce((sum, line) => sum + line.unitPrice * line.quantity, 0),
+  );
+  readonly tax = computed(() => this.subtotal() * TAX_RATE);
+  readonly total = computed(() => this.subtotal() + this.tax());
 
   changeQuantity(id: string, delta: number): void {
-    // TODO: genera un array nuevo y limita cada cantidad a un mínimo de cero.
-    void id;
-    void delta;
+    this.lines.update((lines) =>
+      lines.map((line) =>
+        line.id === id
+          ? { ...line, quantity: Math.max(0, line.quantity + delta) }
+          : line,
+      ),
+    );
   }
 }
