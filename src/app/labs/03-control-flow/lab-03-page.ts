@@ -18,8 +18,17 @@ export default class Lab03Page {
   readonly status = signal<StatusFilter>('all');
 
   readonly visibleProducts = computed(() => {
-    // TODO: aplica búsqueda y estado sin mutar el catálogo.
-    return this.products;
+    const search = this.search().trim().toLowerCase();
+    const status = this.status();
+
+    return this.products.filter((product) => {
+      const matchesSearch =
+        search.length === 0 ||
+        `${product.name} ${product.description}`.toLowerCase().includes(search);
+      const matchesStatus = status === 'all' || product.status === status;
+
+      return matchesSearch && matchesStatus;
+    });
   });
 
   onSearch(event: Event): void {

@@ -24,7 +24,30 @@
       </div>
     </div>
 
-    <!-- TODO: muestra el número de resultados y construye aquí @for, @empty y @switch. -->
-    <div class="todo-box">Construye el catálogo a partir de <code>visibleProducts()</code>.</div>
+    <p aria-live="polite">Resultados: {{ visibleProducts().length }}</p>
+
+    <ul class="product-grid">
+      @for (product of visibleProducts(); track product.id) {
+        <li data-testid="product-card">
+          <h2>{{ product.name }}</h2>
+          <p>{{ product.description }}</p>
+          <span class="status">
+            @switch (product.status) {
+              @case ('active') {
+                Activo
+              }
+              @case ('out-of-stock') {
+                Sin stock
+              }
+              @case ('archived') {
+                Archivado
+              }
+            }
+          </span>
+        </li>
+      } @empty {
+        <li class="empty" data-testid="empty-state">No se encontraron productos.</li>
+      }
+    </ul>
   </section>
 </div>
