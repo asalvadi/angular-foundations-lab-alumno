@@ -12,7 +12,6 @@ export class CurrencyPreferences {
   readonly currency = this.#currency.asReadonly();
 
   setCurrency(currency: CurrencyCode): void {
-    // TODO: actualiza la preferencia encapsulada.
-    void currency;
+    this.#currency.set(currency);
   }
 }
