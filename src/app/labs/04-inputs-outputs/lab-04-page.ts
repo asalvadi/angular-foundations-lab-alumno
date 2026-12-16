@@ -22,7 +22,14 @@ export default class Lab04Page {
   }
 
   toggleFavorite(productId: string): void {
-    // TODO: crea un Set nuevo, añade o elimina el ID y actualiza el signal.
-    void productId;
+    const nextFavoriteIds = new Set(this.#favoriteIds());
+
+    if (nextFavoriteIds.has(productId)) {
+      nextFavoriteIds.delete(productId);
+    } else {
+      nextFavoriteIds.add(productId);
+    }
+
+    this.#favoriteIds.set(nextFavoriteIds);
   }
 }
