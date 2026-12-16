@@ -11,7 +11,12 @@ export class HighlightMatchDirective {
   readonly text = input.required<string>({ alias: 'appHighlightText' });
 
   readonly matches = computed(() => {
-    // TODO: normaliza query y text y devuelve si existe coincidencia.
-    return false;
+    const normalizedQuery = this.query().trim().toLowerCase();
+    if (!normalizedQuery) {
+      return false;
+    }
+
+    const normalizedText = this.text().trim().toLowerCase();
+    return normalizedText.includes(normalizedQuery);
   });
 }
