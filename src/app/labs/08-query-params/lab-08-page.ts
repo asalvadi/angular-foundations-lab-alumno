@@ -18,9 +18,22 @@ export default class Lab08Page {
   readonly search = signal('');
   readonly category = signal('');
 
+  constructor() {
+    this.#route.queryParamMap.subscribe((params) => {
+      this.search.set(params.get('search') ?? '');
+      this.category.set(params.get('category') ?? '');
+    });
+  }
+
   readonly visibleProducts = computed(() => {
-    // TODO: deriva los productos de search y category sin mutar los datos.
-    return DEMO_PRODUCTS;
+    const search = this.search().trim().toLowerCase();
+    const category = this.category();
+
+    return DEMO_PRODUCTS.filter((product) => {
+      const matchesSearch = product.name.toLowerCase().includes(search);
+      const matchesCategory = !category || product.categoryId === category;
+      return matchesSearch && matchesCategory;
+    });
   });
 
   onSearch(event: Event): void {
@@ -38,6 +51,12 @@ export default class Lab08Page {
   }
 
   applyFilters(): void {
-    // TODO: navega sobre la misma ruta con query params y elimina valores vacíos.
+    void this.#router.navigate([], {
+      relativeTo: this.#route,
+      queryParams: {
+        search: this.search() || null,
+        category: this.category() || null,
+      },
+    });
   }
 }
