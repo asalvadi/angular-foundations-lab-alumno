@@ -24,7 +24,6 @@ import { DEMO_PRODUCTS } from '@shared/data/catalog.data';
 export default class ProductDetailPage {
   readonly productId = input('');
   readonly product = computed(() => {
-    // TODO: encuentra el producto cuyo id coincide con el parámetro de ruta.
-    return undefined;
+    return DEMO_PRODUCTS.find((product) => product.id === this.productId());
   });
 }
